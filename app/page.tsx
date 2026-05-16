@@ -1,4 +1,4 @@
-'use main'
+'use client'
 import dynamic from 'next/dynamic'
 import { ShieldCheck, Factory, Truck, Layers, ArrowRight } from 'lucide-react'
 

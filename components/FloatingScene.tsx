@@ -1,6 +1,6 @@
-'use main'
+'use client'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, MeshDistortionMaterial, Float } from '@react-three/drei'
+import { OrbitControls, MeshDistortMaterial, Float } from '@react-three/drei'
 import { useRef } from 'react'
 import * as THREE from 'three'
 
@@ -30,7 +30,7 @@ function FloatingProduct({ position, color, type }: { position: [number, number,
         // Representing a wide-neck pesticide container profile
         <cylinderGeometry args={[0.5, 0.5, 1.4, 32]} />
       )}
-      <MeshDistortionMaterial
+      <MeshDistortMaterial
         color={color}
         roughness={0.1}
         metalness={0.2}
