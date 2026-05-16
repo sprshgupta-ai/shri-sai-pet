@@ -1,4 +1,4 @@
-import { Cpu, Gauge, Zap, Sparkles } from 'lucide-react'
+import { Cpu, Gauge, Layers, Sparkles } from 'lucide-react'
 
 export default function QualityAssurance() {
   const steps = [
