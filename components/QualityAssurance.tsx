@@ -1,49 +1,31 @@
-import { CheckCircle2, Factory, Ruler, Activity } from 'lucide-react'
+import { Cpu, Gauge, Zap, Sparkles } from 'lucide-react'
 
 export default function QualityAssurance() {
-  const metrics = [
-    { label: "Automated Leak Testing", icon: <Activity className="w-5 h-5" /> },
-    { label: "Wall Thickness Distribution", icon: <Ruler className="w-5 h-5" /> },
-    { label: "Top-Load Crush Resistance", icon: <Factory className="w-5 h-5" /> },
-    { label: "Food & Pharma Grade Resins", icon: <CheckCircle2 className="w-5 h-5" /> },
+  const steps = [
+    { title: "Wall Integrity Check", icon: <Layers className="w-5 h-5 text-sky-400" />, desc: "Automated ultrasound gauges confirm precise wall density distributions." },
+    { title: "Pressure Testing", icon: <Gauge className="w-5 h-5 text-indigo-400" />, desc: "Extreme compression parameters ensure zero seam failure under storage load." },
+    { title: "Material Purity", icon: <Sparkles className="w-5 h-5 text-emerald-400" />, desc: "100% virgin chemical-grade food/pharma grade resins utilized strictly." },
+    { title: "Thread Matching", icon: <Cpu className="w-5 h-5 text-rose-400" />, desc: "High precision closure line molding checks to guarantee airtight sealing." }
   ]
 
   return (
-    <section id="quality" className="relative z-10 max-w-7xl mx-auto px-6 py-24">
-      <div className="backdrop-blur-xl bg-slate-950/60 border border-white/10 rounded-[2.5rem] p-8 md:p-16 overflow-hidden relative">
-        {/* Background glow effect */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+    <section id="quality" className="relative z-10 max-w-7xl mx-auto px-6 py-40">
+      <div className="text-center max-w-3xl mx-auto mb-24">
+        <span className="text-xs font-bold uppercase tracking-[0.3em] text-blue-400 bg-blue-500/10 px-4 py-1.5 rounded-full border border-blue-500/20">Inspection Engine</span>
+        <h2 className="text-4xl md:text-5xl font-black mt-6 mb-4 tracking-tight text-white">Zero-Defect Quality Standards.</h2>
+        <p className="text-slate-400 text-base md:text-lg">Observe the structural clarity in our running live layout. Every production run undergoes systemic diagnostic verification protocols.</p>
+      </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center relative z-10">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-black mb-6">Zero-Defect Manufacturing Protocol.</h2>
-            <p className="text-slate-400 leading-relaxed mb-8 text-lg">
-              Since 2003, our factory floor has operated under a strict quality-first mandate. Every preform and blown container passes through automated inspection lines to ensure uniform structural integrity before it reaches your filling stations.
-            </p>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {metrics.map((metric, idx) => (
-                <div key={idx} className="flex items-center gap-3 bg-white/5 border border-white/5 rounded-xl p-4">
-                  <div className="text-blue-400">
-                    {metric.icon}
-                  </div>
-                  <span className="text-sm font-semibold text-slate-200">{metric.label}</span>
-                </div>
-              ))}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {steps.map((step, idx) => (
+          <div key={idx} className="backdrop-blur-xl bg-slate-950/40 border border-white/5 p-6 rounded-2xl hover:bg-slate-900/60 transition duration-300">
+            <div className="mb-4 bg-slate-950 p-3 inline-block rounded-xl border border-white/10 shadow-inner">
+              {step.icon}
             </div>
+            <h4 className="font-bold text-lg mb-2 text-white">{step.title}</h4>
+            <p className="text-sm text-slate-400 leading-relaxed">{step.desc}</p>
           </div>
-
-          <div className="relative">
-            {/* Placeholder for an actual image or another 3D element of the testing machine */}
-            <div className="aspect-square rounded-3xl border border-white/10 bg-gradient-to-tr from-slate-900 to-slate-800 flex items-center justify-center relative overflow-hidden">
-               <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20 mix-blend-overlay"></div>
-               <div className="text-center">
-                  <Factory className="w-16 h-16 text-slate-600 mx-auto mb-4" />
-                  <p className="text-slate-500 font-mono text-sm">Automated Inspection Array</p>
-               </div>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   )
