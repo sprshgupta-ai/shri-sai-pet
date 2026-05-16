@@ -3,9 +3,10 @@ import dynamic from 'next/dynamic'
 import { Factory } from 'lucide-react'
 import ProductShowcase from '@/components/ProductShowcase'
 import QualityAssurance from '@/components/QualityAssurance'
+import LogisticsMap from '@/components/LogisticsMap'
+import ProcessTimeline from '@/components/ProcessTimeline'
 import OrderForm from '@/components/OrderForm'
 
-// Defer canvas construction dynamically away from server hydration pipelines
 const FloatingScene = dynamic(() => import('@/components/FloatingScene'), { ssr: false })
 
 export default function Home() {
@@ -15,10 +16,8 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen text-white select-none overflow-x-hidden antialiased bg-slate-950">
-      {/* Absolute background tracking layer */}
       <FloatingScene />
 
-      {/* Global Glassmorphic Nav Array */}
       <nav className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-slate-950/50 border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
@@ -29,9 +28,10 @@ export default function Home() {
               Industries
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-10 text-xs font-bold tracking-widest text-slate-400 uppercase">
-            <button onClick={() => scrollToSection('products')} className="hover:text-white transition">Product Lines</button>
-            <button onClick={() => scrollToSection('quality')} className="hover:text-white transition">Quality Testing</button>
+          <div className="hidden md:flex items-center gap-8 text-xs font-bold tracking-widest text-slate-400 uppercase">
+            <button onClick={() => scrollToSection('products')} className="hover:text-white transition">Products</button>
+            <button onClick={() => scrollToSection('process')} className="hover:text-white transition">Process</button>
+            <button onClick={() => scrollToSection('logistics')} className="hover:text-white transition">Logistics</button>
           </div>
           <button onClick={() => scrollToSection('quote')} className="bg-white text-slate-950 px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-slate-200 transition shadow-lg">
             Request Quote
@@ -39,11 +39,10 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Section 1: Hero Entry Content Overlay */}
       <section className="relative z-10 max-w-7xl mx-auto px-6 pt-44 pb-32 min-h-screen flex flex-col justify-center pointer-events-none">
         <div className="max-w-2xl pointer-events-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold tracking-wider mb-8 uppercase">
-            <Factory className="w-3.5 h-3.5" /> ESTD. 2003 | Bulk Factory Operations
+            <Factory className="w-3.5 h-3.5" /> ESTD. 2003 | Bareilly Manufacturing Hub
           </div>
           <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-[1.05] mb-8">
             High-Precision <br />
@@ -65,14 +64,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section 2: Sequential Core Component Blocks */}
+      {/* Embedded New Sections */}
       <ProductShowcase />
+      <ProcessTimeline />
       <QualityAssurance />
+      <LogisticsMap />
       <OrderForm />
 
-      {/* Utility Footer Block */}
       <footer className="relative z-10 border-t border-white/5 bg-slate-950/80 backdrop-blur-md py-12 text-center text-xs font-semibold tracking-wider text-slate-600">
-        &copy; {new Date().getFullYear()} Shri Sai Pet Industries. All Rights Reserved. Heavy-Volume B2B Logistics Ecosystem.
+        &copy; {new Date().getFullYear()} Shri Sai Pet Industries. HQ: Bareilly, UP. Heavy-Volume B2B Logistics Ecosystem.
       </footer>
     </main>
   )
