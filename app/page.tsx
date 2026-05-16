@@ -1,5 +1,7 @@
 'use client'
 import dynamic from 'next/dynamic'
+import ProductShowcase from '@/components/ProductShowcase'
+import QualityAssurance from '@/components/QualityAssurance'
 import { ShieldCheck, Factory, Truck, Layers, ArrowRight } from 'lucide-react'
 
 // Defer canvas rendering to client-side to prevent SSR mismatch errors
@@ -77,6 +79,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <ProductShowcase />
+<QualityAssurance />
     </main>
   )
 }
